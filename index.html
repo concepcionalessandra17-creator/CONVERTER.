@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OmniConvert - Universal Unit Suite</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-container">
+    <header class="app-header">
+      <div class="logo">
+        <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/>
+          <path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/>
+          <path d="M7 21h10"/>
+          <path d="M12 3v18"/>
+          <path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/>
+        </svg>
+        <div>
+          <h1>OmniConvert</h1>
+        </div>
+      </div>
+    </header>
+
+    <nav class="category-nav">
+      <div class="category-scroll" id="categoryNav"></div>
+    </nav>
+
+    <main class="main-grid">
+      <section class="card converter-card">
+        <h2 class="card-title">Unit Converter</h2>
+        <div class="converter-inputs">
+          <div class="input-group">
+            <label for="fromValue">From Value</label>
+            <input type="number" id="fromValue" value="1" step="any" placeholder="Enter quantity">
+            <select id="fromUnit"></select>
+          </div>
+
+          <button id="swapBtn" class="swap-btn" title="Swap Units">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="m16 3 4 4-4 4"/>
+              <path d="M20 7H4"/>
+              <path d="m8 21-4-4 4-4"/>
+              <path d="M4 17h16"/>
+            </svg>
+          </button>
+
+          <div class="input-group">
+            <label for="toValue">To Value</label>
+            <input type="number" id="toValue" readonly placeholder="Result">
+            <select id="toUnit"></select>
+          </div>
+        </div>
+
+        <div class="formula-box" id="formulaBox">
+          <span class="formula-label">Formula / Logic:</span>
+          <span id="formulaText">Select units to view calculation...</span>
+        </div>
+      </section>
+
+      <section class="card matrix-card">
+        <h2 class="card-title">Quick Comparison Matrix</h2>
+        <p class="card-subtitle">Equivalent values across common units in this category</p>
+        <div class="table-responsive">
+          <table class="matrix-table">
+            <thead>
+              <tr>
+                <th>Unit</th>
+                <th>Symbol</th>
+                <th>Equivalent</th>
+              </tr>
+            </thead>
+            <tbody id="matrixBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="card history-card">
+        <div class="history-header">
+          <h2 class="card-title">Recent Calculations</h2>
+          <button id="clearHistoryBtn" class="btn-secondary btn-sm">Clear</button>
+        </div>
+        <ul class="history-list" id="historyList">
+          <li class="history-empty">No calculations yet. Perform a conversion!</li>
+        </ul>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+  <script src="test.js"></script>
+</body>
+</html>
